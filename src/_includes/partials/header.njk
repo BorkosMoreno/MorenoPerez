@@ -1,8 +1,15 @@
 <header class="sitio-header">
   <div class="header-container">
-    <a href="/index.html#inicio" class="logo-enlace">
+
+    <!-- 2026-09-19 - ELIMINADO:
+         El logotipo enlazaba a /index.html#inicio. -->
+
+    <!-- 2026-09-19 - CREADO:
+         El logotipo enlaza a la parte superior de la página principal. -->
+    <a href="/" class="logo-enlace">
       <span class="logo-texto">{{ site.shortName }}</span>
     </a>
+
     <nav class="nav-principal" aria-label="{{ ui.menuTitle }}">
       <ul class="menu-lista">
         {% for item in navegacion %}
@@ -10,11 +17,32 @@
             {% if item.submenu %}
               <details class="dropdown-proyectos">
                 <summary class="dropdown-trigger">{{ item.texto }}</summary>
+
                 <ul class="submenu-lista">
                   {% for subitem in item.submenu %}
-                    <li>
-                      <a href="{{ subitem.url }}">{{ subitem.texto }}</a>
-                    </li>
+                    {% if subitem.submenu %}
+                      <!-- 2026-09-19 - CREADO:
+                           Segundo nivel de navegación para los proyectos individuales. -->
+                      <li class="submenu-grupo">
+                        <a href="{{ subitem.url }}" class="submenu-seccion-enlace">
+                          {{ subitem.texto }}
+                        </a>
+
+                        <ul class="submenu-lista-anidada">
+                          {% for subitemAnidado in subitem.submenu %}
+                            <li>
+                              <a href="{{ subitemAnidado.url }}">
+                                {{ subitemAnidado.texto }}
+                              </a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      </li>
+                    {% else %}
+                      <li>
+                        <a href="{{ subitem.url }}">{{ subitem.texto }}</a>
+                      </li>
+                    {% endif %}
                   {% endfor %}
                 </ul>
               </details>

@@ -184,6 +184,38 @@ details summary:focus-visible {
   color: var(--primario);
 }
 
+/* 2026-09-19 - CREADO:
+   Limita la altura del desplegable para que todas las secciones sigan
+   siendo accesibles en pantallas con poca altura. */
+.submenu-lista {
+  max-height: calc(100vh - var(--alto-header) - 2rem);
+  overflow-y: auto;
+}
+
+/* 2026-09-19 - CREADO:
+   Segundo nivel del menú Secciones para los proyectos individuales. */
+.submenu-grupo {
+  border-bottom: 1px solid var(--gris-borde);
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.submenu-lista .submenu-seccion-enlace {
+  color: var(--primario);
+  font-weight: 700;
+}
+
+.submenu-lista-anidada {
+  list-style: none;
+  margin: 0 0 0.25rem 1rem;
+  padding-left: 0.5rem;
+  border-left: 2px solid var(--gris-borde);
+}
+
+.submenu-lista-anidada a {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.88rem;
+}
 .desplazamiento-header {
   margin-top: var(--alto-header);
 }
@@ -277,6 +309,18 @@ section[id] {
 .tarjeta:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+/* 2026-09-19 - CREADO: El nombre de cada proyecto funciona como enlace
+   conservando el aspecto visual original del título. */
+.proyecto-titulo-enlace {
+  color: var(--primario);
+  text-decoration: none;
+}
+
+/* El subrayado permite identificar claramente el enlace al pasar el cursor. */
+.proyecto-titulo-enlace:hover {
+  text-decoration: underline;
 }
 
 /* ==========================================================================

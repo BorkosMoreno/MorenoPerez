@@ -16,12 +16,12 @@
     "categoria": "Domótica"
   },
   {
-    "id": "shelly-bip30-p1",
-    "nombre": "Shelly BIP30 P1",
-    "descripcion": "Página P1 del proyecto de monitorización eléctrica con Shelly BIP30.",
-    "url": "/proyectos/monitores-electricos/shelly-bip30-P1.html",
-    "externo": false,
-    "categoria": "Domótica"
+    "id": "morenoperezprivado",
+    "nombre": "MorenoPerezPrivado",
+    "descripcion": "Web privada de MorenoPerez",
+    "url": "https://morenoperezprivado.uk/",
+    "externo": true,
+    "categoria": "Utilidades"
   },
   {
     "id": "shelly-bip30-p2",

@@ -4,7 +4,37 @@ title: Portal Familiar
 description: Sitio web oficial de la Familia Moreno Pérez. Conoce a nuestros miembros, proyectos activos y celebraciones.
 ---
 
-<!-- SECCIÓN 1: INICIO (HERO) -->
+<!-- 2026-09-19 - CREADO: La sección «Nuestros Proyectos» pasa a ocupar el primer lugar de la página. -->
+<!-- SECCIÓN 1: PROYECTOS -->
+<section id="proyectos" class="proyectos-seccion">
+  <div class="container">
+    <h2 class="seccion-titulo">Nuestros Proyectos</h2>
+    <div class="grid-tarjetas">
+      {% for proyecto in proyectos %}
+        <article class="tarjeta">
+          <span class="miembro-rol">{{ proyecto.categoria }}</span>
+
+          <!-- 2026-09-19 - ELIMINADO: El nombre del proyecto se mostraba como texto sin enlace. -->
+          <!-- 2026-09-19 - CREADO: El nombre del proyecto enlaza al mismo destino que «Ir al proyecto ->». -->
+          <h3 style="margin: 0.5rem 0;">
+            <a href="{{ proyecto.url }}" class="menu-enlace" style="display: inline-block; padding: 0; color: var(--primario);">
+              {{ proyecto.nombre }}
+            </a>
+          </h3>
+
+          <p style="font-size: 0.95rem; margin-bottom: 1rem;">{{ proyecto.descripcion }}</p>
+          <a href="{{ proyecto.url }}" class="menu-enlace" style="display: inline-block; padding: 0.25rem 0; color: var(--primario-claro);">
+            {{ ui.viewProject }}
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 2026-09-19 - ELIMINADO: La presentación de la Familia Moreno Pérez ocupaba el primer lugar de la página. -->
+<!-- 2026-09-19 - CREADO: La presentación familiar se coloca después de «Nuestros Proyectos». -->
+<!-- SECCIÓN 2: INICIO (HERO) -->
 <section id="inicio" class="hero-seccion">
   <div class="container hero-grid">
     <h1 class="hero-titulo">{{ site.name }}</h1>
@@ -13,25 +43,6 @@ description: Sitio web oficial de la Familia Moreno Pérez. Conoce a nuestros mi
       <img src="/fotografias/albumes/2026-londres/IMG_20260612_122249.jpg" alt="Fotografía destacada de la Familia Moreno Pérez" class="hero-foto">
     </div>
     <p class="hero-bienvenida">Bienvenidos a nuestro portal personal. Espacio digital de encuentro familiar, gestión de proyectos personales y archivo histórico desde el año {{ site.startYear }}.</p>
-  </div>
-</section>
-
-<!-- SECCIÓN 2: PROYECTOS -->
-<section id="proyectos" class="proyectos-seccion">
-  <div class="container">
-    <h2 class="seccion-titulo">Nuestros Proyectos</h2>
-    <div class="grid-tarjetas">
-      {% for proyecto in proyectos %}
-        <article class="tarjeta">
-          <span class="miembro-rol">{{ proyecto.categoria }}</span>
-          <h3 style="margin: 0.5rem 0; color: var(--primario);">{{ proyecto.nombre }}</h3>
-          <p style="font-size: 0.95rem; margin-bottom: 1rem;">{{ proyecto.descripcion }}</p>
-          <a href="{{ proyecto.url }}" class="menu-enlace" style="display: inline-block; padding: 0.25rem 0; color: var(--primario-claro);">
-            {{ ui.viewProject }} ?
-          </a>
-        </article>
-      {% endfor %}
-    </div>
   </div>
 </section>
 
