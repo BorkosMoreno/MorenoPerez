@@ -1,0 +1,18 @@
+# ============================================================
+# robots.txt de morenoperez.es
+# Creado: 2026-09-19
+#
+# Qué hace: pide a los rastreadores que respetan este estándar
+# (Google, Bing y similares) que NO rastreen nada del sitio.
+#
+# Limitaciones (importantes):
+# - Es una petición de cortesía: no bloquea el acceso de personas
+#   ni a los rastreadores que ignoran este fichero.
+# - Controla el rastreo, no la indexación. La orden de no indexar
+#   está en el meta robots de las páginas (ver base.njk).
+# - No oculta nada: la web sigue siendo pública por URL y su
+#   código fuente sigue visible en GitHub.
+# ============================================================
+
+User-agent: *
+Disallow: /

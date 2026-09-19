@@ -1,0 +1,148 @@
+---
+layout: layouts/proyecto.njk
+title: Enlaces de Interés
+description: "Accesos rápidos a webs de uso frecuente organizados en tres categorías: actuales, bancos y programación."
+categoria: Utilidades
+---
+<!--
+  ============================================================================
+  enlaces-de-interes.html
+  Creado: 2026-09-19
+  Modificado: 2026-09-19 - ELIMINADO: usuarios reales (jose6carlos, julian1961,
+  ADMIN1), código de empresa BBVA (21015308), correos completos, contraseñas
+  e indicadores de contraseña y método del 2FA (SMS).
+  CREADO: alias de usuarios y correos (j6c-en-11, bm@g, j6c@g, jp@g) y la
+  marca «INTRODUCIR CLAVE» en su lugar. Corregido: la segunda cuenta de
+  pCloud es jose1828perez@gmail.com, sustituida por jp@g.
+  CORREGIDO 2026-09-19: description puesta entre comillas dobles. La versión
+  anterior fallaba porque contenía «categorías: actuales» y en YAML los
+  dos puntos seguidos de espacio rompen el front matter.
+
+  Qué hace: página de accesos rápidos con tres categorías (00-Actuales,
+  10-Bancos, 20-Programación). Hereda el layout y los estilos del proyecto
+  MorenoPerez. La página enlaces-de-interes-originales.html se conserva
+  intacta.
+
+  Seguridad: el repositorio y la web son PÚBLICOS. Esta versión no publica
+  ninguna credencial utilizable: los alias no permiten iniciar sesión y
+  «INTRODUCIR CLAVE» es solo un recordatorio visual.
+  ============================================================================
+-->
+
+<p>Accesos rápidos a las webs de uso frecuente, organizados por categorías. Puedes buscar en esta lista pulsando <kbd>Ctrl + F</kbd>. Las claves no se publican: donde dice «INTRODUCIR CLAVE», introdúcela desde tu registro privado.</p>
+
+<div class="grid-tarjetas" style="margin-top: 2rem;">
+
+  <div class="tarjeta">
+    <h3 style="color: var(--primario);">00-Actuales</h3>
+    <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+      <li>
+        <a href="https://morenoperez.es/" target="_blank" rel="noopener">Moreno Perez</a>
+        <ul>
+          <li>Web familiar</li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://www.bip30.es" target="_blank" rel="noopener">BIP30</a>
+        <ul>
+          <li>Web del Bulevar Indalecio Prieto 30</li>
+        </ul>
+      </li>
+      <li>
+        <a href="http://www.enlaceverde.es" target="_blank" rel="noopener">ENLACE VERDE</a>
+        <!-- 2026-09-19 - ELIMINADO: usuarios reales jose6carlos y julian1961,
+             contraseñas e indicadores de contraseña.
+             CREADO: alias j6c-en-11 para el socio 425, marca «INTRODUCIR CLAVE»
+             en ambas credenciales y socio 857 sin usuario. -->
+        <ul>
+          <li>Socio: 425 — usuario: j6c-en-11 — password: INTRODUCIR CLAVE</li>
+          <li>Socio: 857 — password: INTRODUCIR CLAVE</li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://bkia.es" target="_blank" rel="noopener">CARPE DIEM</a>
+        <!-- 2026-09-19 - ELIMINADO: usuario real jose6carlos e indicador de
+             contraseña.
+             CREADO: alias j6c-en-11 y marca «INTRODUCIR CLAVE». -->
+        <ul>
+          <li>Número de socio: 345 — usuario: j6c-en-11 — password: INTRODUCIR CLAVE</li>
+          <li><a href="https://bkia.es/comite-actividades/" target="_blank" rel="noopener">Zona Ocio y Cultura</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://accionistas.repsol.com/" target="_blank" rel="noopener">REPSOL ACCIONISTAS</a>
+        <!-- 2026-09-19 - ELIMINADO: correo completo jose6carlos@gmail.com e
+             indicador de contraseña.
+             CREADO: alias j6c@g y marca «INTRODUCIR CLAVE». -->
+        <ul>
+          <li>Para Waylet: no funciona con algunos navegadores; sí con Firefox</li>
+          <li>Usuario: j6c@g — clave: INTRODUCIR CLAVE</li>
+          <li>En la página de inicio, bajar del todo: «Eventos destacados → Ver todos» y «Sorteos destacados → Ver todos»</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="tarjeta">
+    <h3 style="color: var(--primario);">10-Bancos</h3>
+    <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+      <li>
+        <a href="https://www.caixabank.es/particular/homes/homeparticularesv1_es.html" target="_blank" rel="noopener">Caixabank</a>
+        <ul>
+          <li>Transferencias → Consulta y gestión de transferencias → Consultar operaciones favoritas</li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://empresas3.gruposantander.es/paas/loginnwe/" target="_blank" rel="noopener">B. Santander</a>
+      </li>
+      <li>
+        <a href="https://www.bbva.es/empresas.html" target="_blank" rel="noopener">BBVA BM</a>
+        <!-- 2026-09-19 - ELIMINADO: usuario ADMIN1, código de empresa 21015308
+             e indicador de contraseña.
+             CREADO: marca «INTRODUCIR CLAVE». -->
+        <ul>
+          <li><a href="https://www.bbva.es/general/login/login-empresas.html" target="_blank" rel="noopener">Acceso a Banca Online Empresas</a></li>
+          <li>Contraseña: INTRODUCIR CLAVE</li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://www.bbva.es" target="_blank" rel="noopener">BBVA JC</a>
+        <!-- 2026-09-19 - ELIMINADO: indicadores de contraseña CLAVE2011 y
+             CLAVE2011_7DIGITOS.
+             CREADO: marca «INTRODUCIR CLAVE» en ambas claves. -->
+        <ul>
+          <li>Usuario: NIFCONLETRA</li>
+          <li>Clave de acceso: INTRODUCIR CLAVE</li>
+          <li>Clave operativa: INTRODUCIR CLAVE</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="tarjeta">
+    <h3 style="color: var(--primario);">20-Programación</h3>
+    <ul style="margin-top: 0.5rem; padding-left: 1.25rem;">
+      <li>
+        <a href="https://my.pcloud.com/#/login" target="_blank" rel="noopener">pCloud</a>
+        <!-- 2026-09-19 - ELIMINADO: correos completos e indicadores de
+             contraseña.
+             CREADO: alias bm@g y jp@g y marca «INTRODUCIR CLAVE». -->
+        <ul>
+          <li>Usuario: bm@g — Plan Premium Plus 2 TB (Lifetime) — pw: INTRODUCIR CLAVE</li>
+          <li>Usuario: jp@g — Plan Básico 10 GB (4,56 GB disponibles de 6,00 GB) — pw: INTRODUCIR CLAVE</li>
+        </ul>
+      </li>
+      <li>
+        <a href="https://github.com/login" target="_blank" rel="noopener">GitHub</a>
+        <!-- 2026-09-19 - ELIMINADO: correo completo, indicador de contraseña y
+             método del 2FA (SMS).
+             CREADO: alias bm@g, marca «INTRODUCIR CLAVE» y mención del 2FA
+             sin concretar el método. -->
+        <ul>
+          <li>Cuenta: BorkosMoreno — usuario: bm@g — pw: INTRODUCIR CLAVE — 2FA</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+</div>

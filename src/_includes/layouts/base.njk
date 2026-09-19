@@ -6,6 +6,14 @@
   <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
   <meta name="description" content="{% if description %}{{ description }}{% else %}{{ site.description }}{% endif %}">
   
+  <!-- 2026-09-19 - CREADO:
+       Orden a los buscadores: no indexar, no seguir enlaces y no guardar
+       copias en caché de ninguna página del sitio (privacidad).
+       Este meta es el mecanismo que realmente impide la indexación;
+       robots.txt solo controla el rastreo. Afecta a TODA la web.
+       No impide el acceso directo por URL. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  
   <!-- Canonical dinámico (Requisito SEO) -->
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 
