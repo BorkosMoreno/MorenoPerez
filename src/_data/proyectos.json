@@ -1,11 +1,11 @@
 [
   {
-    "id": "enlaces-de-interes",
-    "nombre": "Enlaces de Interés",
-    "descripcion": "Recopilación estructurada de enlaces web y recursos de uso diario.",
-    "url": "/proyectos/enlaces-de-interes/enlaces-de-interes.html",
-    "externo": false,
-    "categoria": "Utilidades"
+    "id": "direccionesutiles-indexadas",
+    "nombre": "Direcciones útiles",
+    "descripcion": "Versión indexada, Sin Sensibilizar y limpia de direccionesutiles.html",
+    "url": "https://filedn.eu/lXtVByArxtxL1aIke5ffu8u/direccionesutiles-Indexadas.html",
+    "externo": true,
+    "categoria": "UTILIDADES"
   },
   {
     "id": "monitores-electricos",
@@ -14,6 +14,14 @@
     "url": "/proyectos/monitores-electricos/shelly-bip30.html",
     "externo": false,
     "categoria": "Domótica"
+  },
+  {
+    "id": "enlaces-de-interes",
+    "nombre": "Enlaces de Interés",
+    "descripcion": "Recopilación estructurada de enlaces web y recursos de uso diario.",
+    "url": "/proyectos/enlaces-de-interes/enlaces-de-interes.html",
+    "externo": false,
+    "categoria": "Utilidades"
   },
   {
     "id": "morenoperezprivado",

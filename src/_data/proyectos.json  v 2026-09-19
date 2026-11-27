@@ -1,0 +1,82 @@
+[
+  {
+    "id": "enlaces-de-interes",
+    "nombre": "Enlaces de Interés",
+    "descripcion": "Recopilación estructurada de enlaces web y recursos de uso diario.",
+    "url": "/proyectos/enlaces-de-interes/enlaces-de-interes.html",
+    "externo": false,
+    "categoria": "Utilidades"
+  },
+  {
+    "id": "monitores-electricos",
+    "nombre": "Monitores Eléctricos",
+    "descripcion": "Gráficos interactivos de consumo eléctrico y tarifas con Shelly BIP30.",
+    "url": "/proyectos/monitores-electricos/shelly-bip30.html",
+    "externo": false,
+    "categoria": "Domótica"
+  },
+  {
+    "id": "morenoperezprivado",
+    "nombre": "MorenoPerezPrivado",
+    "descripcion": "Web privada de MorenoPerez",
+    "url": "https://morenoperezprivado.uk/",
+    "externo": true,
+    "categoria": "Utilidades"
+  },
+  {
+    "id": "shelly-bip30-p2",
+    "nombre": "Shelly BIP30 P2",
+    "descripcion": "Página P2 del proyecto de monitorización eléctrica con Shelly BIP30.",
+    "url": "/proyectos/monitores-electricos/shelly-bip30-P2.html",
+    "externo": false,
+    "categoria": "Domótica"
+  },
+  {
+    "id": "shelly-bip30-p3",
+    "nombre": "Shelly BIP30 P3",
+    "descripcion": "Página P3 del proyecto de monitorización eléctrica con Shelly BIP30.",
+    "url": "/proyectos/monitores-electricos/shelly-bip30-P3.html",
+    "externo": false,
+    "categoria": "Domótica"
+  },
+  {
+    "id": "shelly-bip30-p4",
+    "nombre": "Shelly BIP30 P4",
+    "descripcion": "Página P4 del proyecto de monitorización eléctrica con Shelly BIP30.",
+    "url": "/proyectos/monitores-electricos/shelly-bip30-P4.html",
+    "externo": false,
+    "categoria": "Domótica"
+  },
+  {
+    "id": "shelly-bip30-a",
+    "nombre": "Shelly BIP30 A",
+    "descripcion": "Página complementaria para la monitorización eléctrica de la instalación A.",
+    "url": "/proyectos/monitores-electricos/shelly-bip30-a.html",
+    "externo": false,
+    "categoria": "Domótica"
+  },
+  {
+    "id": "apuntes",
+    "nombre": "Apuntes Técnicos",
+    "descripcion": "Base de conocimiento personal, comandos útiles y guías rápidas.",
+    "url": "/proyectos/notas/apuntes.html",
+    "externo": false,
+    "categoria": "Documentación"
+  },
+  {
+    "id": "notas",
+    "nombre": "Notas Rápidas",
+    "descripcion": "Espacio de notas dinámicas y borradores de trabajo temporales.",
+    "url": "/proyectos/notas/notas.html",
+    "externo": false,
+    "categoria": "Documentación"
+  },
+  {
+    "id": "programacion",
+    "nombre": "Entornos de Programación",
+    "descripcion": "Configuraciones y buenas prácticas para la puesta a punto de entornos de desarrollo.",
+    "url": "/proyectos/programacion/entorno-de-programacion.html",
+    "externo": false,
+    "categoria": "Desarrollo"
+  }
+]

@@ -1,5 +1,6 @@
 node_modules/
 _site/
+bat-y-script/
 .env
 kk/
 *.log

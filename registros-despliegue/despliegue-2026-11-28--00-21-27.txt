@@ -1,0 +1,12 @@
+============================================================
+Registro de MorenoPerez
+Operación: DESPLIEGUE
+Inicio: 28/11/2026  0:21:27,58
+Repositorio: D:\__md\_Datos\CodigoFuenteYPlantillas\GitHub\MorenoPerez
+============================================================
+
+[28/11/2026  0:21:28,07] Repositorio, rama, remoto, Node.js y npm comprobados.
+[28/11/2026  0:21:38,25] git fetch origin completado.
+[28/11/2026  0:21:38,36] Commits locales pendientes: 0. Commits remotos pendientes: 0.
+[28/11/2026  0:21:38,51] Resumen de los cambios mostrado.
+[28/11/2026  0:21:55,87] Compilación npm run build completada.
