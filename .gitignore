@@ -1,6 +1,8 @@
 node_modules/
 _site/
 bat-y-script/
+registros-despliegue/
+no-subir-a-github/
 .env
 kk/
 *.log

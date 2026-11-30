@@ -32,6 +32,16 @@ categoria: Domótica
         ancho > 768px) y No en tableta/móvil. Se recuerda en localStorage.
      3) VER centrado de verdad: columnas laterales con minmax(0, 1fr).
      4) Trazo y Tooltip en el grupo derecho, junto a Zona UTC/Local.
+   CAMBIOS (2026-11-30):
+     1) Nueva opción "Repetidos": Punteado (por defecto) / Hueco. El Worker marca
+        cada lectura como repetida cuando la nube de Shelly devolvió la misma
+        instantánea que el minuto anterior. Punteado = tramo discontinuo;
+        Hueco = la lectura repetida no se dibuja y la línea se corta.
+        Se recuerda en localStorage. No recarga datos.
+     2) Barra de controles dividida en 2: barra 1 (izquierda + centro) y
+        barra 2 (derecha: CSV, Zona, Trazo, Repetidos, Tooltip).
+     3) Leyenda bajo el gráfico con el nº de lecturas repetidas del periodo.
+     4) El CSV exportado incluye la columna Repetido (1 / 0 / vacío = sin marca).
    ========================================================================== -->
 
 <!-- ==========================================================================
@@ -88,12 +98,15 @@ categoria: Domótica
   /* 2026-08-10 - CREADO: Disposición en grid de 3 columnas
      (izquierda / centro / derecha). El centro queda realmente centrado. */
   .p1-barras-controles {
-    display: grid;
+    /* 2026-11-30 - ELIMINADO: display: grid;
+       2026-11-30 - CREADO: fila flexible; la barra 1 tiene 2 grupos y la barra 2 uno. */
+    display: flex;
+    flex-wrap: wrap;
     /* 2026-08-17 - ELIMINADO: grid-template-columns: 1fr auto 1fr;
        No centraba VER: el min-width implícito (auto) hacía que el grupo
        izquierdo, más ancho, comiera espacio de la columna izquierda. */
     /* 2026-08-17 - CREADO: laterales iguales aunque su contenido mida distinto. */
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    /* 2026-11-30 - ELIMINADO: grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); */
     align-items: center;
     gap: 1rem;
     background-color: var(--gris-claro);
@@ -124,6 +137,21 @@ categoria: Domótica
     min-width: 0;
     max-width: 100%;
     justify-content: flex-end;
+  }
+
+  /* 2026-11-30 - CREADO: barra 1 (izquierda + centro), barra 2 (derecha) y leyenda de repetidos. */
+  .p1-barra-1 {
+    column-gap: 2rem;
+  }
+  .p1-barra-2 {
+    margin-top: 0.5rem;
+    justify-content: flex-end;
+  }
+  .p1-leyenda-repetidos {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 0.4rem;
+    min-height: 1.1em;
   }
 
   .p1-grupo-control {
@@ -416,9 +444,15 @@ categoria: Domótica
 
     /* 2026-08-10 - CREADO: En móvil se apila en una sola columna y se anulan
        los márgenes de 25px para aprovechar el ancho disponible */
+    /* 2026-11-30 - ELIMINADO: grid-template-columns: 1fr; justify-items: stretch;
+       (la barra ya no es una rejilla). */
+    /* 2026-11-30 - CREADO: en móvil los grupos se apilan a ancho completo. */
     .p1-barras-controles {
-      grid-template-columns: 1fr;
-      justify-items: stretch;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .p1-barra-2 {
+      justify-content: flex-start;
     }
     .p1-grupo-izquierda,
     .p1-grupo-centro,
@@ -442,7 +476,8 @@ categoria: Domótica
   </div>
 
   <!-- BARRA SUPERIOR DE CONTROLES E INTERACCIÓN -->
-  <section class="p1-barras-controles" aria-label="Controles de visualización">
+  <!-- 2026-11-30 - MODIFICADO: Barra 1 = grupo izquierdo + grupo central (antes una sola barra con los 3 grupos). -->
+  <section class="p1-barras-controles p1-barra-1" aria-label="Controles de periodo y líneas">
 
     <!-- 2026-08-10 - ELIMINADO: Orden y agrupación anteriores (Ver / Últimas24h+fecha+Zona / Reset+CSV)
     <div class="p1-grupo-control">
@@ -510,6 +545,11 @@ categoria: Domótica
       </label>
     </div>
 
+  </section>
+
+  <!-- 2026-11-30 - CREADO: Barra 2 = grupo derecho (exportación, zona, trazo, repetidos, tooltip). -->
+  <section class="p1-barras-controles p1-barra-2" aria-label="Controles de visualización del gráfico">
+
     <!-- 2026-08-10 - CREADO: Grupo derecho: exportación y zona horaria -->
     <div class="p1-grupo-control p1-grupo-derecha">
       <button type="button" id="p1-btn-csv" class="p1-btn">Exportar CSV</button>
@@ -521,6 +561,10 @@ categoria: Domótica
       <span class="p1-etiqueta-control" style="margin-left: 0.5rem;">Trazo:</span>
       <button type="button" id="p1-btn-trazo-planos" class="p1-btn p1-btn--activo" title="Línea escalonada, sin puntos">Planos</button>
       <button type="button" id="p1-btn-trazo-picos" class="p1-btn" title="Línea continua con un punto por lectura">Picos</button>
+      <!-- 2026-11-30 - CREADO: Selector de lecturas repetidas. Punteado por defecto (el JS lo ajusta con la preferencia guardada). -->
+      <span class="p1-etiqueta-control" style="margin-left: 0.5rem;">Repetidos:</span>
+      <button type="button" id="p1-btn-rep-punteado" class="p1-btn p1-btn--activo" title="Dibuja con línea discontinua los tramos de lectura repetida">Punteado</button>
+      <button type="button" id="p1-btn-rep-hueco" class="p1-btn" title="No dibuja las lecturas repetidas: deja hueco en la línea">Hueco</button>
       <!-- 2026-08-17 - CREADO: Selector de tooltip. El botón activo lo marca el JS
            (Sí en PC, No en tableta/móvil) antes de pintar el gráfico. -->
       <span class="p1-etiqueta-control" style="margin-left: 0.5rem;">Tooltip:</span>
@@ -539,6 +583,8 @@ categoria: Domótica
       <span>Usa la rueda del ratón o pellizco en táctil para zoom horizontal. Arrastra para desplazar.</span>
       <span id="p1-indicador-refresco">Sin actualizar aún</span>
     </div>
+    <!-- 2026-11-30 - CREADO: leyenda con el nº de lecturas repetidas del periodo -->
+    <div id="p1-leyenda-repetidos" class="p1-leyenda-repetidos" aria-live="polite"></div>
   </section>
 
   <!-- ==========================================================================
@@ -683,6 +729,8 @@ categoria: Domótica
   // 2026-08-17 - CREADO: claves de preferencia (solo trazo y tooltip)
   var CLAVE_TRAZO = 'p1-estilo-trazo';
   var CLAVE_TOOLTIP = 'p1-mostrar-tooltip';
+  // 2026-11-30 - CREADO: clave de preferencia del modo de dibujo de lecturas repetidas
+  var CLAVE_REPETIDOS = 'p1-modo-repetidos';
 
   // 2026-08-09 - CREADO: Zona horaria IANA detectada del navegador (p.ej. "Europe/Madrid").
   // Se usa para etiquetar el modo LOCAL con la localidad real del usuario.
@@ -711,7 +759,11 @@ categoria: Domótica
     cargando: false,
     // 2026-08-17 - CREADO: el valor real se fija en inicializar()
     estiloTrazo: 'planos',  // 'planos' | 'picos'
-    mostrarTooltip: true
+    mostrarTooltip: true,
+    // 2026-11-30 - CREADO: cómo se dibujan las lecturas repetidas (el valor real se fija en inicializar())
+    modoRepetidos: 'punteado', // 'punteado' | 'hueco'
+    // 2026-11-30 - CREADO: instantes X (ya con offset de zona) de las lecturas repetidas; lo rellena procesarSeriesParaGrafico()
+    xRepetidos: {}
   };
 
   /* =========================================================================
@@ -756,12 +808,77 @@ categoria: Domótica
     try { localStorage.setItem(CLAVE_TOOLTIP, v ? '1' : '0'); } catch (e) { /* ignore */ }
   }
 
+  /* 2026-11-30 - CREADO: ayudas para las lecturas repetidas ------------------- */
+
+  function leerPreferenciaRepetidos() {
+    try {
+      var v = localStorage.getItem(CLAVE_REPETIDOS);
+      if (v === 'punteado' || v === 'hueco') return v;
+    } catch (e) { /* localStorage no disponible */ }
+    return 'punteado';
+  }
+
+  function guardarPreferenciaRepetidos(v) {
+    try { localStorage.setItem(CLAVE_REPETIDOS, v); } catch (e) { /* ignore */ }
+  }
+
+  function sincronizarBotonesRepetidos() {
+    var btnPun = document.getElementById('p1-btn-rep-punteado');
+    var btnHue = document.getElementById('p1-btn-rep-hueco');
+    if (!btnPun || !btnHue) return;
+    var esHueco = estado.modoRepetidos === 'hueco';
+    btnPun.classList.toggle('p1-btn--activo', !esHueco);
+    btnHue.classList.toggle('p1-btn--activo', esHueco);
+  }
+
+  // Convierte el campo "rep" del Worker en true / false / null.
+  //   null  = fila anterior a la mejora (no se sabe si era repetida) -> se dibuja normal.
+  //   true  = repetida. En rangos agregados solo si TODAS las lecturas del bucket lo eran.
+  function leerRepetido(item) {
+    if (item.rep === null || item.rep === undefined) return null;
+    var rep = Number(item.rep);
+    if (!Number.isFinite(rep)) return null;
+    if (item.samples !== undefined && Number(item.samples) > 1) {
+      return rep >= Number(item.samples);
+    }
+    return rep > 0;
+  }
+
+  // Estilo de cada tramo de línea: discontinuo si el punto final del tramo es una lectura repetida
+  // (solo en modo Punteado). Usa ctx.p1.parsed.x, que Chart.js documenta para el estilo de segmentos.
+  function segmentoPunteado(ctx) {
+    if (estado.modoRepetidos !== 'punteado') return undefined;
+    var x = ctx && ctx.p1 && ctx.p1.parsed ? ctx.p1.parsed.x : null;
+    return (x !== null && estado.xRepetidos[x]) ? [4, 4] : undefined;
+  }
+
+  // Radio de punto. En modo Hueco, una lectura válida rodeada de huecos no tendría línea y
+  // desaparecería; por eso se le dibuja un punto pequeño.
+  function radioPuntoDataset(radioBase) {
+    return function (ctx) {
+      if (radioBase > 0) return radioBase;
+      if (estado.modoRepetidos !== 'hueco') return 0;
+      var d = ctx.dataset.data;
+      var i = ctx.dataIndex;
+      var actual = d[i];
+      if (!actual || actual.y === null || actual.y === undefined) return 0;
+      var prev = d[i - 1];
+      var sig = d[i + 1];
+      var prevVacio = !prev || prev.y === null || prev.y === undefined;
+      var sigVacio = !sig || sig.y === null || sig.y === undefined;
+      return (prevVacio && sigVacio) ? 2 : 0;
+    };
+  }
+
   function aplicarEstiloDatasets() {
     if (!estado.instanciaGrafico) return;
     var esPicos = estado.estiloTrazo === 'picos';
     estado.instanciaGrafico.data.datasets.forEach(function (ds) {
       ds.stepped = esPicos ? false : true;
-      ds.pointRadius = esPicos ? 2 : 0;
+      // 2026-11-30 - ELIMINADO: ds.pointRadius = esPicos ? 2 : 0;
+      // 2026-11-30 - CREADO: radio calculado (en modo Hueco marca las lecturas aisladas) y estilo de segmento (Punteado)
+      ds.pointRadius = radioPuntoDataset(esPicos ? 2 : 0);
+      ds.segment = { borderDash: segmentoPunteado };
       ds.pointHoverRadius = esPicos ? 5 : 4;
       ds.pointBorderWidth = 0;
       ds.tension = 0;
@@ -903,7 +1020,9 @@ categoria: Domótica
             aeroW: item.aeroW,
             aeroWh: item.aeroWh,
             casaW: item.casaW,
-            casaWh: item.casaWh
+            casaWh: item.casaWh,
+            // 2026-11-30 - CREADO: marca de lectura repetida (true / false / null = sin marca)
+            rep: leerRepetido(item)
           };
         }).sort(function (a, b) { return a.t - b.t; });
 
@@ -948,7 +1067,9 @@ categoria: Domótica
             aeroW: item.aeroW,
             aeroWh: item.aeroWh,
             casaW: item.casaW,
-            casaWh: item.casaWh
+            casaWh: item.casaWh,
+            // 2026-11-30 - CREADO: marca de lectura repetida (true / false / null = sin marca)
+            rep: leerRepetido(item)
           };
         });
 
@@ -985,6 +1106,9 @@ categoria: Domótica
     var serieCasa = [];
     var prevT = null;
 
+    // 2026-11-30 - CREADO: se recalcula en cada pintado
+    estado.xRepetidos = {};
+
     estado.registros.forEach(function (r) {
       // Detección de brecha temporal
       if (prevT !== null && (r.t - prevT) > MAX_GAPS_PERMITIDO_MS) {
@@ -1000,9 +1124,24 @@ categoria: Domótica
       // Resto vivienda = Casa - Aerotermia (Se mantiene el valor real aunque sea negativo)
       var wResto = (wAero !== null && wCasa !== null) ? (wCasa - wAero) : null;
 
-      serieAero.push({ x: xDisplay, y: wAero, tReal: r.t });
-      serieResto.push({ x: xDisplay, y: wResto, tReal: r.t });
-      serieCasa.push({ x: xDisplay, y: wCasa, tReal: r.t });
+      // 2026-11-30 - CREADO: lectura repetida. En Punteado se dibuja con segmento discontinuo;
+      // en Hueco se anula el valor (y: null) y la línea se corta. Los valores reales siguen en
+      // estado.registros, por lo que estadísticas y CSV no cambian.
+      var esRep = r.rep === true;
+      if (esRep) {
+        estado.xRepetidos[xDisplay] = true;
+        if (estado.modoRepetidos === 'hueco') {
+          wAero = null;
+          wResto = null;
+          wCasa = null;
+        }
+      }
+
+      // 2026-11-30 - ELIMINADO: serieAero/Resto/Casa.push({ x: xDisplay, y: ..., tReal: r.t });
+      // 2026-11-30 - CREADO: lo mismo, añadiendo rep: esRep
+      serieAero.push({ x: xDisplay, y: wAero, tReal: r.t, rep: esRep });
+      serieResto.push({ x: xDisplay, y: wResto, tReal: r.t, rep: esRep });
+      serieCasa.push({ x: xDisplay, y: wCasa, tReal: r.t, rep: esRep });
 
       prevT = r.t;
     });
@@ -1088,7 +1227,13 @@ categoria: Domótica
               },
               label: function (item) {
                 var v = item.parsed.y;
-                return item.dataset.label + ': ' + (v === null ? 'Sin datos' : fmtW.format(v) + ' W');
+                // 2026-11-30 - ELIMINADO: return item.dataset.label + ': ' + (v === null ? 'Sin datos' : fmtW.format(v) + ' W');
+                // 2026-11-30 - CREADO: indica si la lectura es repetida
+                var esRep = !!(item.raw && item.raw.rep);
+                if (v === null) {
+                  return item.dataset.label + ': ' + (esRep ? 'lectura repetida (oculta)' : 'Sin datos');
+                }
+                return item.dataset.label + ': ' + fmtW.format(v) + ' W' + (esRep ? ' (repetida)' : '');
               }
             }
           },
@@ -1134,6 +1279,9 @@ categoria: Domótica
     // C. Tarjeta (B): Estadísticas
     renderizarTablaEstadisticas();
 
+    // 2026-11-30 - CREADO: leyenda de lecturas repetidas
+    actualizarLeyendaRepetidos();
+
     // D. Estado de Conexión y Temporizadores
     actualizarBarraEstadoShelly();
     actualizarIndicadorRefresco();
@@ -1157,6 +1305,40 @@ categoria: Domótica
     document.getElementById('p1-act-resto').textContent = Number.isFinite(wResto) ? (fmtW.format(wResto) + ' W') : '—';
     document.getElementById('p1-act-casa').textContent = Number.isFinite(wCasa) ? (fmtW.format(wCasa) + ' W') : '—';
     document.getElementById('p1-act-fecha').textContent = formatearFechaHora(rec.timestamp);
+  }
+
+  // 2026-11-30 - CREADO: texto bajo el gráfico con cuántas lecturas del periodo son repetidas.
+  function actualizarLeyendaRepetidos() {
+    var el = document.getElementById('p1-leyenda-repetidos');
+    if (!el) return;
+
+    var conMarca = 0;
+    var repetidas = 0;
+    estado.registros.forEach(function (r) {
+      if (r.rep === null || r.rep === undefined) return;
+      conMarca++;
+      if (r.rep) repetidas++;
+    });
+    var sinMarca = estado.registros.length - conMarca;
+
+    if (estado.registros.length === 0) {
+      el.textContent = '';
+      return;
+    }
+    if (conMarca === 0) {
+      el.textContent = 'Las lecturas de este periodo no llevan marca de repetidos (son anteriores a esa mejora del Worker).';
+      return;
+    }
+
+    var fmtPct = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
+    var pct = (repetidas * 100) / conMarca;
+    var texto = repetidas + ' de ' + conMarca + ' lecturas (' + fmtPct.format(pct) + ' %) son repetidas: ' +
+      'la nube de Shelly no envió un dato nuevo. ' +
+      (estado.modoRepetidos === 'hueco' ? 'Se dejan en hueco.' : 'Se dibujan en línea punteada.');
+    if (sinMarca > 0) {
+      texto += ' ' + sinMarca + ' lecturas anteriores a la mejora no tienen marca.';
+    }
+    el.textContent = texto;
   }
 
   function calcularStatsCanal(fnValor) {
@@ -1290,7 +1472,7 @@ categoria: Domótica
       return;
     }
 
-    var cabecera = ['Timestamp_ms', 'Fecha_UTC', 'Fecha_Local', 'Aerotermia_W', 'Resto_W', 'Casa_Total_W', 'Aerotermia_Wh', 'Casa_Wh'];
+    var cabecera = ['Timestamp_ms', 'Fecha_UTC', 'Fecha_Local', 'Aerotermia_W', 'Resto_W', 'Casa_Total_W', 'Aerotermia_Wh', 'Casa_Wh', 'Repetido'];  // 2026-11-30 - CREADO: columna Repetido
     var lineas = [cabecera.join(';')];
 
     estado.registros.forEach(function (r) {
@@ -1307,7 +1489,9 @@ categoria: Domótica
         wResto !== '' ? String(wResto).replace('.', ',') : '',
         r.casaW !== null ? String(r.casaW).replace('.', ',') : '',
         r.aeroWh !== null ? String(r.aeroWh).replace('.', ',') : '',
-        r.casaWh !== null ? String(r.casaWh).replace('.', ',') : ''
+        r.casaWh !== null ? String(r.casaWh).replace('.', ',') : '',
+        // 2026-11-30 - CREADO: 1 = repetida, 0 = nueva, vacío = fila sin marca
+        r.rep === true ? '1' : (r.rep === false ? '0' : '')
       ];
       lineas.push(fila.join(';'));
     });
@@ -1334,6 +1518,14 @@ categoria: Domótica
     if (estado.instanciaGrafico) {
       estado.instanciaGrafico.resetZoom('none');
     }
+  }
+
+  // 2026-11-30 - CREADO: cambia el modo de dibujo de lecturas repetidas y repinta con los datos ya cargados.
+  function cambiarModoRepetidos(modo) {
+    estado.modoRepetidos = modo;
+    guardarPreferenciaRepetidos(modo);
+    sincronizarBotonesRepetidos();
+    renderizarPantalla();
   }
 
   function vincularEventosUI() {
@@ -1439,6 +1631,15 @@ categoria: Domótica
       if (estado.instanciaGrafico) estado.instanciaGrafico.update('none');
     });
 
+    // 2026-11-30 - CREADO: Repetidos Punteado / Hueco (no recarga datos; reconstruye las series)
+    document.getElementById('p1-btn-rep-punteado').addEventListener('click', function () {
+      cambiarModoRepetidos('punteado');
+    });
+
+    document.getElementById('p1-btn-rep-hueco').addEventListener('click', function () {
+      cambiarModoRepetidos('hueco');
+    });
+
     // Botones de acción
     document.getElementById('p1-btn-reset-zoom').addEventListener('click', function () {
       if (estado.instanciaGrafico) estado.instanciaGrafico.resetZoom();
@@ -1473,6 +1674,10 @@ categoria: Domótica
     estado.mostrarTooltip = leerPreferenciaTooltip();
     sincronizarBotonesTrazo();
     sincronizarBotonesTooltip();
+
+    // 2026-11-30 - CREADO: preferencia de lecturas repetidas (por defecto Punteado)
+    estado.modoRepetidos = leerPreferenciaRepetidos();
+    sincronizarBotonesRepetidos();
 
     vincularEventosUI();
     inicializarGrafico();

@@ -10,3 +10,20 @@ Repositorio: D:\__md\_Datos\CodigoFuenteYPlantillas\GitHub\MorenoPerez
 [28/11/2026  0:21:38,36] Commits locales pendientes: 0. Commits remotos pendientes: 0.
 [28/11/2026  0:21:38,51] Resumen de los cambios mostrado.
 [28/11/2026  0:21:55,87] Compilación npm run build completada.
+[28/11/2026  0:21:59,76] Archivos preparados mediante git add -A.
+[28/11/2026  0:23:17,00] Commit local creado correctamente.
+[28/11/2026  0:23:17,03] Commit creado: 477384f.
+[28/11/2026  0:23:26,68] PUBLICACIÓN COMPLETADA: GitHub Actions está procesando el despliegue.
+
+-------------------- RESUMEN --------------------
+Comprobación: OK
+Consulta remota: OK
+Revisión: OK
+Compilación: OK
+Preparación: OK
+Commit: OK
+Push: OK
+Hash del commit: 477384f
+Resultado: PUBLICACIÓN COMPLETADA: GitHub Actions está procesando el despliegue.
+Fin: 28/11/2026  0:23:39,02
+-------------------------------------------------
