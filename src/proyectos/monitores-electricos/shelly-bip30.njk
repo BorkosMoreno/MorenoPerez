@@ -42,6 +42,14 @@ categoria: Domótica
         barra 2 (derecha: CSV, Zona, Trazo, Repetidos, Tooltip).
      3) Leyenda bajo el gráfico con el nº de lecturas repetidas del periodo.
      4) El CSV exportado incluye la columna Repetido (1 / 0 / vacío = sin marca).
+   CAMBIOS (2026-11-30, segunda tanda):
+     1) Repetidos: ahora el valor por defecto es Hueco (antes Punteado). Quien ya
+        hubiera elegido una opción en su navegador conserva la suya.
+     2) Botones "−" y "+" a los lados de Restablecer Zoom (un paso de zoom centrado
+        en el gráfico, parecido a la rueda del ratón).
+     3) Barra 2 movida DEBAJO del gráfico.
+     4) Barra 1: Restablecer Zoom + Últimas 24h + ◄ ► a la izquierda y "Ver" a la derecha.
+        Barra 2: Exportar CSV a la izquierda y Zona/Trazo/Repetidos/Tooltip a la derecha.
    ========================================================================== -->
 
 <!-- ==========================================================================
@@ -140,12 +148,15 @@ categoria: Domótica
   }
 
   /* 2026-11-30 - CREADO: barra 1 (izquierda + centro), barra 2 (derecha) y leyenda de repetidos. */
+  /* 2026-11-30 (2) - ELIMINADO: .p1-barra-1 { column-gap: 2rem; }
+     2026-11-30 (2) - ELIMINADO: .p1-barra-2 { margin-top: 0.5rem; justify-content: flex-end; }
+     2026-11-30 (2) - CREADO: las dos barras llevan un grupo a la izquierda y otro a la derecha.
+     (La separación entre barra 2 y gráfico la da el gap del contenedor.) */
   .p1-barra-1 {
-    column-gap: 2rem;
+    justify-content: space-between;
   }
   .p1-barra-2 {
-    margin-top: 0.5rem;
-    justify-content: flex-end;
+    justify-content: space-between;
   }
   .p1-leyenda-repetidos {
     font-size: 0.78rem;
@@ -518,7 +529,13 @@ categoria: Domótica
 
     <!-- 2026-08-10 - CREADO: Grupo izquierdo: reset de zoom + navegación temporal -->
     <div class="p1-grupo-control p1-grupo-izquierda">
-      <button type="button" id="p1-btn-reset-zoom" class="p1-btn">Restablecer Zoom</button>
+      <!-- 2026-11-30 (2) - ELIMINADO: botón Restablecer Zoom suelto.
+           CREADO: Restablecer Zoom con "−" (alejar) a la izquierda y "+" (acercar) a la derecha. -->
+      <div style="display: flex; align-items: center; gap: 0.2rem;">
+        <button type="button" id="p1-btn-zoom-menos" class="p1-btn" title="Alejar (menos zoom)" aria-label="Alejar">−</button>
+        <button type="button" id="p1-btn-reset-zoom" class="p1-btn">Restablecer Zoom</button>
+        <button type="button" id="p1-btn-zoom-mas" class="p1-btn" title="Acercar (más zoom)" aria-label="Acercar">+</button>
+      </div>
       <button type="button" id="p1-btn-vivo" class="p1-btn p1-btn--activo">Últimas 24h</button>
       <div style="display: flex; align-items: center; gap: 0.2rem;">
         <button type="button" id="p1-btn-dia-ant" class="p1-btn" title="Día anterior">◄</button>
@@ -528,7 +545,9 @@ categoria: Domótica
     </div>
 
     <!-- 2026-08-10 - CREADO: Grupo central: selector de líneas visibles -->
-    <div class="p1-grupo-control p1-grupo-centro">
+    <!-- 2026-11-30 (2) - MODIFICADO: el grupo "Ver" pasa a la derecha de la barra 1
+         (ELIMINADO: clase p1-grupo-centro; CREADO: clase p1-grupo-derecha). -->
+    <div class="p1-grupo-control p1-grupo-derecha">
       <span class="p1-etiqueta-control">Ver:</span>
       <label class="p1-checkbox-label">
         <input type="checkbox" id="p1-chk-aero" checked>
@@ -547,32 +566,8 @@ categoria: Domótica
 
   </section>
 
-  <!-- 2026-11-30 - CREADO: Barra 2 = grupo derecho (exportación, zona, trazo, repetidos, tooltip). -->
-  <section class="p1-barras-controles p1-barra-2" aria-label="Controles de visualización del gráfico">
-
-    <!-- 2026-08-10 - CREADO: Grupo derecho: exportación y zona horaria -->
-    <div class="p1-grupo-control p1-grupo-derecha">
-      <button type="button" id="p1-btn-csv" class="p1-btn">Exportar CSV</button>
-      <span class="p1-etiqueta-control" style="margin-left: 0.5rem;">Zona:</span>
-      <button type="button" id="p1-btn-tz-utc" class="p1-btn">UTC</button>
-      <!-- 2026-08-10 - MODIFICADO: Activo por defecto (antes el activo era UTC) -->
-      <button type="button" id="p1-btn-tz-local" class="p1-btn p1-btn--activo">Local</button>
-      <!-- 2026-08-17 - CREADO: Selector de trazo Planos / Picos -->
-      <span class="p1-etiqueta-control" style="margin-left: 0.5rem;">Trazo:</span>
-      <button type="button" id="p1-btn-trazo-planos" class="p1-btn p1-btn--activo" title="Línea escalonada, sin puntos">Planos</button>
-      <button type="button" id="p1-btn-trazo-picos" class="p1-btn" title="Línea continua con un punto por lectura">Picos</button>
-      <!-- 2026-11-30 - CREADO: Selector de lecturas repetidas. Punteado por defecto (el JS lo ajusta con la preferencia guardada). -->
-      <span class="p1-etiqueta-control" style="margin-left: 0.5rem;">Repetidos:</span>
-      <button type="button" id="p1-btn-rep-punteado" class="p1-btn p1-btn--activo" title="Dibuja con línea discontinua los tramos de lectura repetida">Punteado</button>
-      <button type="button" id="p1-btn-rep-hueco" class="p1-btn" title="No dibuja las lecturas repetidas: deja hueco en la línea">Hueco</button>
-      <!-- 2026-08-17 - CREADO: Selector de tooltip. El botón activo lo marca el JS
-           (Sí en PC, No en tableta/móvil) antes de pintar el gráfico. -->
-      <span class="p1-etiqueta-control" style="margin-left: 0.5rem;">Tooltip:</span>
-      <button type="button" id="p1-btn-tooltip-si" class="p1-btn">Sí</button>
-      <button type="button" id="p1-btn-tooltip-no" class="p1-btn">No</button>
-    </div>
-
-  </section>
+  <!-- 2026-11-30 (2) - ELIMINADO de aquí: la barra 2 (Exportar CSV, Zona, Trazo, Repetidos, Tooltip).
+       Ahora está debajo del gráfico. -->
 
   <!-- SECCIÓN DE LA GRÁFICA DE CONSUMO -->
   <section class="p1-tarjeta" aria-label="Gráfica de potencia instantánea">
@@ -585,6 +580,41 @@ categoria: Domótica
     </div>
     <!-- 2026-11-30 - CREADO: leyenda con el nº de lecturas repetidas del periodo -->
     <div id="p1-leyenda-repetidos" class="p1-leyenda-repetidos" aria-live="polite"></div>
+  </section>
+
+  <!-- 2026-11-30 - CREADO: Barra 2 (exportación, zona, trazo, repetidos, tooltip).
+       2026-11-30 (2) - MODIFICADO: ahora va DEBAJO del gráfico, con Exportar CSV a la izquierda
+       y el resto a la derecha. -->
+  <section class="p1-barras-controles p1-barra-2" aria-label="Controles de visualización del gráfico">
+
+    <!-- 2026-11-30 (2) - CREADO: Grupo izquierdo de la barra 2: Exportar CSV -->
+    <div class="p1-grupo-control p1-grupo-izquierda">
+      <button type="button" id="p1-btn-csv" class="p1-btn">Exportar CSV</button>
+    </div>
+
+    <!-- 2026-08-10 - CREADO: Grupo derecho: exportación y zona horaria.
+         2026-11-30 (2) - MODIFICADO: sin Exportar CSV (pasa al grupo izquierdo). -->
+    <div class="p1-grupo-control p1-grupo-derecha">
+      <span class="p1-etiqueta-control" style="margin-left: 0.5rem;">Zona:</span>
+      <button type="button" id="p1-btn-tz-utc" class="p1-btn">UTC</button>
+      <!-- 2026-08-10 - MODIFICADO: Activo por defecto (antes el activo era UTC) -->
+      <button type="button" id="p1-btn-tz-local" class="p1-btn p1-btn--activo">Local</button>
+      <!-- 2026-08-17 - CREADO: Selector de trazo Planos / Picos -->
+      <span class="p1-etiqueta-control" style="margin-left: 0.5rem;">Trazo:</span>
+      <button type="button" id="p1-btn-trazo-planos" class="p1-btn p1-btn--activo" title="Línea escalonada, sin puntos">Planos</button>
+      <button type="button" id="p1-btn-trazo-picos" class="p1-btn" title="Línea continua con un punto por lectura">Picos</button>
+      <!-- 2026-11-30 - CREADO: Selector de lecturas repetidas (el JS lo ajusta con la preferencia guardada).
+           2026-11-30 (2) - MODIFICADO: por defecto Hueco (antes Punteado). -->
+      <span class="p1-etiqueta-control" style="margin-left: 0.5rem;">Repetidos:</span>
+      <button type="button" id="p1-btn-rep-punteado" class="p1-btn" title="Dibuja con línea discontinua los tramos de lectura repetida">Punteado</button>
+      <button type="button" id="p1-btn-rep-hueco" class="p1-btn p1-btn--activo" title="No dibuja las lecturas repetidas: deja hueco en la línea">Hueco</button>
+      <!-- 2026-08-17 - CREADO: Selector de tooltip. El botón activo lo marca el JS
+           (Sí en PC, No en tableta/móvil) antes de pintar el gráfico. -->
+      <span class="p1-etiqueta-control" style="margin-left: 0.5rem;">Tooltip:</span>
+      <button type="button" id="p1-btn-tooltip-si" class="p1-btn">Sí</button>
+      <button type="button" id="p1-btn-tooltip-no" class="p1-btn">No</button>
+    </div>
+
   </section>
 
   <!-- ==========================================================================
@@ -731,6 +761,8 @@ categoria: Domótica
   var CLAVE_TOOLTIP = 'p1-mostrar-tooltip';
   // 2026-11-30 - CREADO: clave de preferencia del modo de dibujo de lecturas repetidas
   var CLAVE_REPETIDOS = 'p1-modo-repetidos';
+  // 2026-11-30 (2) - CREADO: factor de cada pulsación de los botones − / + de zoom (1,25 = 25 %)
+  var FACTOR_ZOOM_PASO = 1.25;
 
   // 2026-08-09 - CREADO: Zona horaria IANA detectada del navegador (p.ej. "Europe/Madrid").
   // Se usa para etiquetar el modo LOCAL con la localidad real del usuario.
@@ -761,7 +793,8 @@ categoria: Domótica
     estiloTrazo: 'planos',  // 'planos' | 'picos'
     mostrarTooltip: true,
     // 2026-11-30 - CREADO: cómo se dibujan las lecturas repetidas (el valor real se fija en inicializar())
-    modoRepetidos: 'punteado', // 'punteado' | 'hueco'
+    // 2026-11-30 (2) - MODIFICADO: valor inicial 'hueco' (ELIMINADO: 'punteado')
+    modoRepetidos: 'hueco', // 'punteado' | 'hueco'
     // 2026-11-30 - CREADO: instantes X (ya con offset de zona) de las lecturas repetidas; lo rellena procesarSeriesParaGrafico()
     xRepetidos: {}
   };
@@ -815,7 +848,9 @@ categoria: Domótica
       var v = localStorage.getItem(CLAVE_REPETIDOS);
       if (v === 'punteado' || v === 'hueco') return v;
     } catch (e) { /* localStorage no disponible */ }
-    return 'punteado';
+    // 2026-11-30 (2) - ELIMINADO: return 'punteado';
+    // 2026-11-30 (2) - CREADO: el valor por defecto pasa a ser Hueco
+    return 'hueco';
   }
 
   function guardarPreferenciaRepetidos(v) {
@@ -1528,6 +1563,14 @@ categoria: Domótica
     renderizarPantalla();
   }
 
+  // 2026-11-30 (2) - CREADO: un paso de zoom centrado en el gráfico (factor > 1 acerca, < 1 aleja).
+  // Usa chart.zoom() del plugin chartjs-plugin-zoom, el mismo que gestiona la rueda del ratón.
+  function zoomPaso(factor) {
+    var g = estado.instanciaGrafico;
+    if (!g || typeof g.zoom !== 'function') return;
+    g.zoom(factor);
+  }
+
   function vincularEventosUI() {
     // Checkboxes de visibilidad de series
     document.getElementById('p1-chk-aero').addEventListener('change', renderizarPantalla);
@@ -1638,6 +1681,14 @@ categoria: Domótica
 
     document.getElementById('p1-btn-rep-hueco').addEventListener('click', function () {
       cambiarModoRepetidos('hueco');
+    });
+
+    // 2026-11-30 (2) - CREADO: botones "−" (alejar) y "+" (acercar)
+    document.getElementById('p1-btn-zoom-menos').addEventListener('click', function () {
+      zoomPaso(1 / FACTOR_ZOOM_PASO);
+    });
+    document.getElementById('p1-btn-zoom-mas').addEventListener('click', function () {
+      zoomPaso(FACTOR_ZOOM_PASO);
     });
 
     // Botones de acción
